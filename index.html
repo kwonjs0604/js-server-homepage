@@ -1,284 +1,1928 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JS-SERVER</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
-  <meta name="description" content="JS-SERVER — Minecraft 서버 운영 및 개발 프로젝트 포트폴리오" />
-</head>
-<body>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>권준석 | BRIXEL — x.3ed</title>
+  
+  <!-- Pretendard & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- NAV -->
-  <header class="nav">
-    <div class="logo">JS-SERVER</div>
-    <nav>
-      <a href="#about">소개</a>
-      <a href="#projects">프로젝트</a>
-      <a href="#minecraft">마인크래프트</a>
-      <a href="#minecraft" onclick="document.querySelector('.plugin-section').scrollIntoView({behavior:'smooth'});return false;">플러그인</a>
-      <a href="#contact">연락</a>
-    </nav>
-    <div style="display:flex;gap:8px;">
-      <a class="btn ghost" href="portfolio.html">포트폴리오</a>
-      <a class="btn" href="https://admin.js-server.click" target="_blank" rel="noopener">대시보드 →</a>
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM — MATURE SLATE OBSIDIAN & REFINED COBALT
+       (AI 냄새 제거: 인위적 네온/그라데이션 텍스트 제거, 자연스러운 고급 엔지니어 톤)
+       ========================================================================== */
+    :root {
+      color-scheme: dark;
+      --bg: #090c13;
+      --bg-subtle: #0e1320;
+      --surface: #121826;
+      --surface-raised: #182033;
+      --surface-hover: #1e2840;
+      --border: rgba(148, 163, 184, 0.12);
+      --border-hover: rgba(59, 130, 246, 0.35);
+      
+      --ink: #f8fafc;
+      --ink-secondary: #cbd5e1;
+      --muted: #8492a6;
+      --faint: #475569;
+      
+      /* Pure, restrained cobalt blue */
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --accent-cyan: #38bdf8;
+      
+      --pill-bg: rgba(59, 130, 246, 0.08);
+      --pill-border: rgba(59, 130, 246, 0.22);
+      --pill-text: #93c5fd;
+
+      --font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+      
+      --max-width: 1040px;
+      /* Slow, deliberate, calm easing */
+      --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-gentle: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --bg-subtle: #f1f5f9;
+      --surface: #ffffff;
+      --surface-raised: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-hover: rgba(37, 99, 235, 0.3);
+      
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --faint: #94a3b8;
+      
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --accent-cyan: #0284c7;
+      
+      --pill-bg: rgba(37, 99, 235, 0.06);
+      --pill-border: rgba(37, 99, 235, 0.18);
+      --pill-text: #1d4ed8;
+    }
+
+    /* ==========================================================================
+       RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s var(--ease-slow), color 0.4s var(--ease-slow);
+      position: relative;
+    }
+
+    /* Ambient Subtle Wave & Node Canvas (절제된 잔잔한 배경) */
+    #ambient-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 1;
+    }
+
+    /* Minimalist Top Scroll Indicator */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: left;
+      transform: scaleX(0);
+      z-index: 100;
+      transition: transform 0.1s linear;
+    }
+
+    .shell {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 clamp(1.4rem, 4vw, 2.8rem);
+      position: relative;
+      z-index: 1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       CALM, REPEATING SCROLL REVEAL ANIMATIONS (스크롤 올림/내림 반복 지원)
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 1.05s var(--ease-slow), transform 1.05s var(--ease-slow);
+    }
+
+    /* Stagger with calm breathing room (입장 시에만 시차 적용) */
+    .reveal.is-visible.stagger-1 { transition-delay: 0.1s; }
+    .reveal.is-visible.stagger-2 { transition-delay: 0.2s; }
+    .reveal.is-visible.stagger-3 { transition-delay: 0.3s; }
+    .reveal.is-visible.stagger-4 { transition-delay: 0.4s; }
+    .reveal.is-visible.stagger-5 { transition-delay: 0.5s; }
+
+    /* Hero Load-in Keyframes (여유롭고 차분하게) */
+    @keyframes calmHeroEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-item-1 { animation: calmHeroEntrance 1.2s var(--ease-slow) forwards 0.15s; opacity: 0; }
+    .hero-item-2 { animation: calmHeroEntrance 1.2s var(--ease-slow) forwards 0.32s; opacity: 0; }
+    .hero-item-3 { animation: calmHeroEntrance 1.2s var(--ease-slow) forwards 0.48s; opacity: 0; }
+    .hero-item-4 { animation: calmHeroEntrance 1.2s var(--ease-slow) forwards 0.64s; opacity: 0; }
+    .hero-item-5 { animation: calmHeroEntrance 1.2s var(--ease-slow) forwards 0.80s; opacity: 0; }
+
+    /* ==========================================================================
+       HEADER / NAVIGATION
+       ========================================================================== */
+    .header {
+      position: sticky;
+      top: 0;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+      background: rgba(9, 12, 19, 0.82);
+      transition: background-color 0.3s var(--ease-slow);
+    }
+
+    :root[data-theme="light"] .header {
+      background: rgba(248, 250, 252, 0.86);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .brand-logo span.accent {
+      color: var(--accent);
+    }
+
+    /* Subtle Minimal Audio Wave Indicator */
+    .audio-wave-indicator {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 12px;
+      padding: 0 2px;
+    }
+
+    .wave-line {
+      width: 2px;
+      background: var(--muted);
+      border-radius: 1px;
+      animation: waveQuietPulse 2.2s ease-in-out infinite alternate;
+    }
+
+    .wave-line:nth-child(1) { height: 40%; animation-delay: 0.1s; }
+    .wave-line:nth-child(2) { height: 85%; animation-delay: 0.5s; }
+    .wave-line:nth-child(3) { height: 60%; animation-delay: 0.3s; }
+    .wave-line:nth-child(4) { height: 100%; animation-delay: 0.7s; }
+
+    @keyframes waveQuietPulse {
+      0% { height: 30%; opacity: 0.4; }
+      100% { height: 100%; opacity: 0.9; }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.25s var(--ease-slow);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .header-contact-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0.45rem 0.95rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s var(--ease-slow);
+    }
+
+    .header-contact-link:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .theme-toggle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s var(--ease-slow);
+    }
+
+    .theme-toggle-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-hover);
+    }
+
+    /* ==========================================================================
+       HERO SECTION — HUMAN & AUTHENTIC
+       ========================================================================== */
+    .hero-section {
+      padding-top: clamp(4.5rem, 11vw, 7.5rem);
+      padding-bottom: clamp(3.5rem, 8vw, 6rem);
+    }
+
+    .hero-identity-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--ink);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 6px rgba(34, 197, 94, 0.6);
+    }
+
+    .hero-disciplines {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 5.2vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .hero-sub {
+      font-family: var(--font-mono);
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--muted);
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-sub strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.85rem 1.6rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: var(--accent);
+      color: #ffffff;
+      transition: all 0.25s var(--ease-slow);
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.85rem 1.6rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      transition: all 0.25s var(--ease-slow);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Tri-Pillar Architecture Grid (AI 냄새 제거: 실제 기술 기반) */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s var(--ease-slow);
+    }
+
+    .pillar-card:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-raised);
+      transform: translateY(-3px);
+    }
+
+    .pillar-tag {
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .pillar-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+
+    .pillar-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+
+    .pillar-meta {
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .pillar-meta .metric-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       SECTION DIVIDERS
+       ========================================================================== */
+    .section-divider {
+      border: 0;
+      height: 1px;
+      background: var(--border);
+      margin: clamp(3.5rem, 7vw, 5rem) 0;
+    }
+
+    /* ==========================================================================
+       SECTION HEADINGS
+       ========================================================================== */
+    .section-header {
+      margin-bottom: 2.6rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title span.dot {
+      color: var(--accent);
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    /* ==========================================================================
+       ABOUT & ARCHITECTURE SETUP
+       ========================================================================== */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2.2rem;
+      align-items: start;
+    }
+
+    .about-story-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(1.8rem, 3.5vw, 2.4rem);
+    }
+
+    .about-story-panel h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-story-panel p {
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-story-panel p:last-of-type {
+      margin-bottom: 2rem;
+    }
+
+    .focus-area-label {
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.85rem;
+    }
+
+    .domain-chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .domain-chip {
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+      transition: all 0.25s var(--ease-slow);
+    }
+
+    .domain-chip:hover {
+      border-color: var(--accent);
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      transform: translateY(-2px);
+    }
+
+    /* Real Tech & Architecture Setup Card (가짜 98% 스킬바 대신 실제 스택 구성) */
+    .architecture-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header-title {
+      font-size: 0.86rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .panel-header-status {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: #22c55e;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stack-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .stack-group-title {
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stack-group-desc {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .metrics-summary-bar {
+      margin-top: 0.5rem;
+      padding: 1.1rem;
+      border-radius: 8px;
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    .summary-item .num {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--ink);
+    }
+
+    .summary-item .lbl {
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       PROJECTS LIST (정갈한 에디토리얼 로우)
+       ========================================================================== */
+    .project-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem clamp(1.2rem, 3vw, 2.2rem);
+      display: grid;
+      grid-template-columns: 55px 1.4fr 2fr auto;
+      align-items: center;
+      gap: 1.6rem;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s var(--ease-slow);
+      position: relative;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-raised);
+      transform: translateX(4px);
+    }
+
+    .project-idx {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: color 0.25s var(--ease-slow);
+    }
+
+    .project-card:hover .project-idx {
+      color: var(--accent);
+    }
+
+    .project-main h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .project-category {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .project-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .project-status-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: #22c55e;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .project-status-tag.in-progress {
+      color: var(--accent-cyan);
+    }
+
+    .project-status-tag.archived {
+      color: var(--muted);
+    }
+
+    div.project-card {
+      cursor: default;
+    }
+
+    div.project-card:hover {
+      transform: none;
+      border-color: var(--border);
+    }
+
+    .project-status-tag::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .project-body p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .project-link-action {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.25s var(--ease-slow);
+      white-space: nowrap;
+    }
+
+    .project-card.is-ended .project-link-action {
+      text-decoration: none;
+    }
+
+    .project-card.is-ended .project-link-action:hover {
+      color: var(--accent);
+      gap: 10px;
+    }
+
+    .project-card:hover .project-link-action {
+      color: var(--accent);
+      gap: 10px;
+    }
+
+    /* 종료된 프로젝트 기록 카드: 기존 카드 그대로, 흐리게 + 접이식 기록 */
+    .project-card.is-ended .project-idx,
+    .project-card.is-ended .project-main h3 {
+      color: var(--muted);
+    }
+
+    .project-card.is-ended .project-category {
+      color: var(--muted);
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .project-meta span {
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
+    .project-record {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .project-record summary {
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      list-style: none;
+    }
+
+    .project-record summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .project-record summary::before {
+      content: '+ ';
+      font-family: var(--font-mono);
+    }
+
+    .project-record[open] summary::before {
+      content: '− ';
+    }
+
+    .project-record summary:hover {
+      color: var(--accent);
+    }
+
+    .record-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 1.6rem;
+      margin-top: 1.2rem;
+    }
+
+    .record-block + .record-block {
+      margin-top: 1.1rem;
+    }
+
+    .record-block h4 {
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.45rem;
+    }
+
+    .record-block p,
+    .record-block li {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .record-block ul {
+      padding-left: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .record-block code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .record-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .record-stats div {
+      background: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.8rem;
+    }
+
+    .record-stats strong {
+      display: block;
+      font-size: 1.1rem;
+      font-family: var(--font-mono);
+      color: var(--ink);
+    }
+
+    .record-stats span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* 스크린샷 대신 쓰는 표 모형 (실제 데이터 아님) */
+    .record-mock {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      color: var(--muted);
+    }
+
+    .record-mock div {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 0.9fr;
+      gap: 0.4rem;
+      padding: 0.45rem 0.7rem;
+      align-items: center;
+    }
+
+    .record-mock div + div {
+      border-top: 1px solid var(--border);
+    }
+
+    .record-mock .mock-head {
+      background: var(--surface-raised);
+    }
+
+    .record-mock i {
+      display: block;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border);
+    }
+
+    .record-mock b {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .record-mock .lvl-low { color: var(--accent-cyan); }
+    .record-mock .lvl-mid { color: var(--muted); }
+    .record-mock .lvl-high { color: var(--ink-secondary); }
+
+    /* 외주·서비스: 기존 pillar-card를 2열로 */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .service-note {
+      margin-top: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .service-note a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       CONTACT SECTION
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-slow);
+      text-align: left;
+    }
+
+    .contact-card:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-raised);
+      transform: translateY(-2px);
+    }
+
+    .contact-meta .label {
+      display: block;
+      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-meta .value {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--ink);
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .contact-icon {
+      font-size: 1.15rem;
+      color: var(--muted);
+      transition: color 0.2s var(--ease-slow);
+    }
+
+    .contact-card:hover .contact-icon {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .footer {
+      margin-top: 5rem;
+      padding-top: 2rem;
+      padding-bottom: 3.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer a:hover {
+      color: var(--ink);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--border-hover);
+      padding: 0.85rem 1.35rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.4s var(--ease-slow);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
+      .pillar-grid,
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-card {
+        grid-template-columns: 45px 1.2fr 1.8fr auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .project-card {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      .project-link-action {
+        justify-content: flex-start;
+        margin-top: 0.4rem;
+      }
+      .record-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-primary, .btn-secondary {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Subtle Harmonic Wave & Node Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Top Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- STICKY HEADER -->
+  <header class="header">
+    <div class="shell" style="width: 100%; display: flex; align-items: center; justify-content: space-between;">
+      <div class="brand-wrap">
+        <a href="#top" class="brand-logo">
+          <span>BRIXEL</span>
+          <span style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--muted); font-weight: 500; margin-left: 4px;">/ x.3ed</span>
+        </a>
+        <div class="audio-wave-indicator" title="Harmonic wave indicator" aria-hidden="true">
+          <span class="wave-line"></span>
+          <span class="wave-line"></span>
+          <span class="wave-line"></span>
+          <span class="wave-line"></span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="메인 메뉴">
+        <a href="#work">프로젝트</a>
+        <a href="#about">소개</a>
+        <a href="#setup">인프라 & 사운드</a>
+        <a href="#services">외주·서비스</a>
+        <a href="#contact">연락하기</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="header-contact-link">
+          <span>연락하기</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="테마 전환" title="다크/라이트 모드 전환">
+          <span id="theme-icon">☀️</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-text">
-      <div class="badge">서버 운영 & 개발</div>
-      <h1>JS-SERVER</h1>
-      <p>웹 서비스 개발부터 디스코드 서버까지,<br/>만들고, 운영하는 개인 서버 인프라</p>
-      <div class="hero-actions">
-      <!--   <a class="btn primary" href="#minecraft"> 접속</a> -->
-        <a class="btn ghost" href="#projects">프로젝트 보기</a>
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section shell" id="hero">
+      
+      <div class="hero-identity-row hero-item-1">
+        <div class="hero-badge">
+          <span class="live-dot"></span>
+          <span>x.3ed · 권준석 | BRIXEL</span>
+        </div>
+        <div class="hero-disciplines">
+          <span>Developer · Cloud Architect · Sound Producer</span>
+        </div>
       </div>
-    </div>
-    <div class="hero-stats">
-   <!--   <div class="stat-card">
-        <div class="stat-icon">🟢</div>
-        <div class="stat-label"> </div>
-        <div class="stat-value online">ONLINE</div>
-      </div>  -->
-      <div class="stat-card">
-        <div class="stat-icon">🖥️</div>
-        <div class="stat-label">운영 중인 서비스</div>
-        <div class="stat-value">10+</div>
+
+      <p class="hero-sub hero-item-2" style="margin-bottom: 0.75rem;">
+        hello, world! I'm <strong>x.3ed</strong>
+      </p>
+
+      <h1 class="hero-title hero-item-3">안녕하세요! 권준석 입니다.</h1>
+
+      <div class="hero-actions hero-item-4">
+        <a href="#work" class="btn-primary">
+          <span>프로젝트 보기</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a href="#contact" class="btn-secondary">
+          <span>연락하기</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
-      <div class="stat-card">
-        <div class="stat-icon">⚡</div>
-        <div class="stat-label">인프라</div>
-        <div class="stat-value">운영중</div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="section">
-    <div class="section-inner">
-      <div class="section-label">ABOUT</div>
-      <h2>소개</h2>
-      <p>JS-SERVER는 개인이 직접 구축하고 운영하는 서버 인프라입니다. 웹 서비스 프로젝트를 중심으로 마인크래프트 서버, 디스코드 서버/봇 등 다양한 프로젝트를 운영 중입니다.</p>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="section alt">
-    <div class="section-inner">
-      <div class="section-label">PROJECTS</div>
-      <h2>운영 중인 프로젝트</h2>
-      <div class="projects-grid">
-
-        <div class="project-card featured">
-          <div class="project-top">
-            <span class="project-tag web">Web</span>
-            <span class="dot online-dot"></span>
+      <!-- Human Tech & Pillar Cards (AI 냄새 제거: 실제 개발 및 인프라 업무 기반) -->
+      <div class="pillar-grid" id="setup">
+        
+        <!-- Pillar 1: Cloud -->
+        <div class="pillar-card reveal stagger-1">
+          <div>
+            <div class="pillar-tag">Cloud Infrastructure</div>
+            <div class="pillar-title">서버 호스팅 & 무인 프로비저닝</div>
+            <p class="pillar-desc">
+              BRIXEL 상용 플랫폼 24/7 운영. Pterodactyl 데몬과 연동한 컨테이너 자동 제어, Cloudflare DDoS/Bot 방어, 자체 보안 관제(AEGIS 허니팟·방화벽 ipset 자동 격리)를 직접 운영합니다.
+            </p>
           </div>
-          <h3>JSK Dashboard</h3>
-          <p>전체 서버 인프라를 모니터링하는 통합 관리 대시보드. PM2 프로세스 관리, 실시간 서버 상태 확인, 디스코드 알림 연동을 지원합니다.</p>
-          <div class="project-meta">
-            <span class="tech">Node.js</span>
-            <span class="tech">Express</span>
-            <span class="tech">PM2 API</span>
-          </div>
-          <a class="project-link" href="https://admin.js-server.click" target="_blank" rel="noopener">바로가기 →</a>
-        </div>
-
-        <div class="project-card">
-          <div class="project-top">
-            <span class="project-tag bot">Bot</span>
-            <span class="dot online-dot"></span>
-          </div>
-          <h3>JSK Discord Bot</h3>
-          <p>서버 알림, 지원 접수, 상태 조회 등을 담당하는 메인 디스코드 봇.</p>
-          <div class="project-meta">
-            <span class="tech">Node.js</span>
-            <span class="tech">Discord.js</span>
+          <div class="pillar-meta">
+            <span>PM2 PROCESSES</span>
+            <span class="metric-value slow-counter" data-target="28" data-suffix="개" data-decimals="0">0개</span>
           </div>
         </div>
 
-        <div class="project-card">
-          <div class="project-top">
-            <span class="project-tag bot">Bot</span>
-            <span class="dot online-dot"></span>
+        <!-- Pillar 2: Sound & MIDI -->
+        <div class="pillar-card reveal stagger-2">
+          <div>
+            <div class="pillar-tag">Sound & Music Tech</div>
+            <div class="pillar-title">에이블톤 DAW & MIDI 작업</div>
+            <p class="pillar-desc">
+              에이블톤(Ableton Live) DAW를 활용한 MR 제작 및 Web MIDI 기반 하드웨어 신호 분석과 사운드 시각화 도구를 다룹니다.
+            </p>
           </div>
-          <h3>JSK Service Bot</h3>
-          <p>서비스 자동화를 담당하는 보조 디스코드 봇. 신고 접수 → 처리 → 결과 통보 파이프라인을 운영합니다.</p>
-          <div class="project-meta">
-            <span class="tech">Node.js</span>
-            <span class="tech">Discord.js</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-top">
-            <span class="project-tag web">Web</span>
-            <span class="dot online-dot"></span>
-          </div>
-          <h3>PathLog</h3>
-          <p>배달 경로 최적화 시스템. 스마트한 루트 계산으로 효율적인 배달 동선을 제공합니다.</p>
-          <div class="project-meta">
-            <span class="tech">Node.js</span>
-            <span class="tech">Express</span>
+          <div class="pillar-meta">
+            <span>AUDIO SAMPLING</span>
+            <span class="metric-value slow-counter" data-target="48" data-suffix=" kHz" data-decimals="0">0 kHz</span>
           </div>
         </div>
 
-        <div class="project-card">
-          <div class="project-top">
-            <span class="project-tag music">Music</span>
-            <span class="dot online-dot"></span>
+        <!-- Pillar 3: Engineering -->
+        <div class="pillar-card reveal stagger-3">
+          <div>
+            <div class="pillar-tag">Full-Stack Development</div>
+            <div class="pillar-title">웹 서비스 & 결제 자동화</div>
+            <p class="pillar-desc">
+              Next.js 15, Node.js, PortOne V2 PG(KG이니시스/토스/카카오페이) 결제 연동과 자체 OAuth 2.0 통합 로그인부터 디스코드 봇과 Windows 유틸리티까지 개발합니다.
+            </p>
           </div>
-          <h3>SMB Music Player</h3>
-          <p>yt-dlp 기반 서버사이드 음악 플레이어. YouTube에서 오디오를 스트리밍합니다.</p>
-          <div class="project-meta">
-            <span class="tech">Node.js</span>
-            <span class="tech">yt-dlp</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-top">
-            <span class="project-tag infra">Infra</span>
-            <span class="dot online-dot"></span>
-          </div>
-          <h3>AI 에이전트 (OpenClaw)</h3>
-          <p>디스코드 채널에서 직접 서버를 제어하고 자동화 작업을 수행하는 AI 에이전트.</p>
-          <div class="project-meta">
-            <span class="tech">OpenClaw</span>
-            <span class="tech">Claude</span>
+          <div class="pillar-meta">
+            <span>ONE-CLICK BOTS</span>
+            <span class="metric-value slow-counter" data-target="39" data-suffix="종" data-decimals="0">0종</span>
           </div>
         </div>
 
       </div>
-    </div>
-  </section>
 
-  <!-- MINECRAFT 
-  <section id="minecraft" class="section">
-    <div class="section-inner">
-      <div class="section-label">MINECRAFT</div>
-      <h2>마인크래프트 서버</h2>
-      <p class="section-desc">Velocity 프록시 기반으로 여러 서버 인스턴스를 운영 중입니다.</p>
+    </section>
 
-      <!-- 인프라 카드 
-      <div class="mc-grid">
-        <div class="mc-card main-server">
-          <div class="mc-top">
-            <span class="dot online-dot"></span>
-            <span class="mc-tag">메인</span>
-          </div>
-          <h3>메인 생존 서버</h3>
-          <p>핵심 생존 플레이 공간. 4GB 메모리로 안정적으로 운영 중.</p>
-          <div class="mc-specs">
-            <span>Java Edition</span>
-            <span>1.21.x</span>
-            <span>Paper</span>
-            <span>4GB RAM</span>
+    <!-- SECTION DIVIDER -->
+    <hr class="section-divider">
+
+    <!-- ABOUT SECTION -->
+    <section class="section shell" id="about">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">ABOUT ME</div>
+        <h2 class="section-title">소개</h2>
+        <p class="section-desc">마인크래프트 서버 운영에서 출발하여, 클라우드 인프라와 음악, 소프트웨어로 영역을 넓혀왔습니다.</p>
+      </div>
+
+      <div class="about-layout">
+        
+        <!-- Story Panel (정확한 요청 문구 반영) -->
+        <div class="about-story-panel reveal stagger-1">
+          <h3>안녕하세요! 권준석 입니다.</h3>
+          <p>
+            마인크래프트 서버와 온라인 커뮤니티를 접하며, 운영하면서 개발을 시작했습니다. 
+            처음 Discord Bot을 만들었고, 필요한 기능이 생길 때마다 웹 서비스와 Windows 프로그램까지 영역을 넓혀 왔습니다.
+          </p>
+          <p>
+            현재 BRIXEL 서비스를 운영 중이며 다양한 콘텐츠를 진행하고 있습니다.
+          </p>
+
+          <div class="focus-area-label">주요 활동 및 개발 분야</div>
+          <div class="domain-chip-group">
+            <div class="domain-chip">웹</div>
+            <div class="domain-chip">디스코드 봇</div>
+            <div class="domain-chip">마인크래프트</div>
+            <div class="domain-chip">에듀테크</div>
+            <div class="domain-chip">MIDI</div>
           </div>
         </div>
 
-        <div class="mc-card">
-          <div class="mc-top">
-            <span class="dot online-dot"></span>
-            <span class="mc-tag">인스턴스</span>
+        <!-- Real Architecture & Sound Setup (AI스러운 98% 스킬바를 걷어내고 실무 엔지니어 스택 정리) -->
+        <div class="architecture-panel reveal stagger-2">
+          <div class="panel-header">
+            <span class="panel-header-title">STACK & ENVIRONMENT</span>
+            <span class="panel-header-status">● PRODUCTION READY</span>
           </div>
-          <h3>DD 서버</h3>
-          <p>별도 Paper 인스턴스로 운영되는 추가 서버.</p>
-          <div class="mc-specs">
-            <span>Paper 1.21.11</span>
-            <span>1GB RAM</span>
-          </div>
-        </div>
 
-        <div class="mc-card">
-          <div class="mc-top">
-            <span class="dot online-dot"></span>
-            <span class="mc-tag">인스턴스</span>
+          <div class="stack-group">
+            <span class="stack-group-title">Cloud & Infrastructure</span>
+            <span class="stack-group-desc">Oracle Cloud(운영) · Contabo(개발/스테이징) · Proxmox VE 랩 · Ubuntu · PM2 · Pterodactyl Wings · Docker · Cloudflare Tunnel · AEGIS 보안 관제 · rclone 백업</span>
           </div>
-          <h3>Queue / TXT 서버</h3>
-          <p>대기열 및 텍스트 처리 전용 경량 인스턴스.</p>
-          <div class="mc-specs">
-            <span>Paper</span>
-            <span>1GB RAM × 2</span>
-          </div>
-        </div>
 
-        <div class="mc-card proxy">
-          <div class="mc-top">
-            <span class="dot online-dot"></span>
-            <span class="mc-tag proxy-tag">프록시</span>
+          <div class="stack-group">
+            <span class="stack-group-title">Web & Automation</span>
+            <span class="stack-group-desc">Next.js 15 (App Router) · TypeScript · Node.js · PortOne V2 PG · OAuth 2.0 · Discord Gateway API</span>
           </div>
-          <h3>Velocity Proxy</h3>
-          <p>모든 서버 인스턴스를 연결하는 중앙 프록시 서버.</p>
-          <div class="mc-specs">
-            <span>Velocity</span>
-            <span>1GB RAM</span>
+
+          <div class="stack-group">
+            <span class="stack-group-title">Sound & MIDI</span>
+            <span class="stack-group-desc">Ableton Live DAW · MR 제작 · Web MIDI API · Synthesizer Core · Audio DSP</span>
           </div>
-        </div>
-      </div> --> 
 
-      <!-- 관리 플러그인 
-      <div class="plugin-section">
-        <h3 class="plugin-title">관리 플러그인 솔루션</h3>
-        <p class="plugin-desc">서버 접속 및 인증을 담당하는 핵심 플러그인.</p>
-
-        <div class="plugin-detail-card">
-          <div class="plugin-detail-header">
-            <div class="plugin-detail-icon">🔒</div>
-            <div>
-              <div class="plugin-detail-name">JS-Server-Whitelist</div>
-              <div class="plugin-detail-sub">Velocity 플러그인</div>
+          <!-- Slow Animated Metrics Summary -->
+          <div class="metrics-summary-bar">
+            <div class="summary-item">
+              <span class="num slow-counter" data-target="24" data-suffix="/7" data-decimals="0">0/7</span>
+              <span class="lbl">가동 인프라</span>
+            </div>
+            <div class="summary-item">
+              <span class="num slow-counter" data-target="5" data-suffix="개+" data-decimals="0">0개+</span>
+              <span class="lbl">핵심 프로젝트</span>
+            </div>
+            <div class="summary-item">
+              <span class="num slow-counter" data-target="100" data-suffix="%" data-decimals="0">0%</span>
+              <span class="lbl">자체 구축 운영</span>
             </div>
           </div>
-          <p class="plugin-detail-desc">디스코드 계정 연동 기반 화이트리스트 관리 플러그인. 미인증 유저는 프록시 단계에서 자동으로 차단됩니다.</p>
-          <div class="plugin-detail-features">
-            <div class="plugin-feature">
-              <span class="feature-icon">✅</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <hr class="section-divider">
+
+    <!-- WORK / PROJECTS SECTION -->
+    <section class="section shell" id="work">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">PORTFOLIO WORK</div>
+        <h2 class="section-title">대표 프로젝트</h2>
+        <p class="section-desc">
+          기획, 개발, PG 결제 연동부터 실제 상용 호스팅과 서비스 운영까지 직접 수행한 핵심 프로젝트입니다.
+        </p>
+      </div>
+
+      <div class="project-stack">
+
+        <!-- 01. BRIXEL Cloud -->
+        <a class="project-card reveal stagger-1" href="https://new.js-server.click" target="_blank" rel="noopener noreferrer">
+          <span class="project-idx">01</span>
+          <div class="project-main">
+            <h3>BRIXEL Cloud Platform</h3>
+            <span class="project-category">상용 호스팅 & 결제 자동화 플랫폼</span>
+          </div>
+          <div class="project-body">
+            <span class="project-status-tag">실서비스 운영 중</span>
+            <p>PG 결제 즉시 무인 프로비저닝되는 호스팅 서비스. 원클릭 디스코드 봇 스토어(39종·49개 기능), 자체 OAuth 2.0 통합 로그인, 클라우드 VPS 리셀러 결제까지 운영합니다.</p>
+          </div>
+          <div class="project-link-action">
+            <span>방문하기</span>
+            <span aria-hidden="true">↗</span>
+          </div>
+        </a>
+
+        <!-- 02. 여러가지 자동화 DISCORD BOT -->
+        <a class="project-card reveal stagger-2" href="https://new.js-server.click" target="_blank" rel="noopener noreferrer">
+          <span class="project-idx">02</span>
+          <div class="project-main">
+            <h3>여러가지 자동화 DISCORD BOT</h3>
+            <span class="project-category">디스코드 봇 · 24/7 자동화</span>
+          </div>
+          <div class="project-body">
+            <span class="project-status-tag">상시 가동</span>
+            <p>API를 활용한 웹 연동과 DISCORD OAuth연동 24/7 자동화 구동.</p>
+          </div>
+          <div class="project-link-action">
+            <span>봇 기능 보기</span>
+            <span aria-hidden="true">↗</span>
+          </div>
+        </a>
+
+        <!-- 03. JS-SERVER Cloud & Infra (케이스 스터디 연결) -->
+        <a class="project-card reveal stagger-3" href="./projects/js-server.html">
+          <span class="project-idx">03</span>
+          <div class="project-main">
+            <h3>JS-SERVER Cloud & Infra</h3>
+            <span class="project-category">클라우드 인프라 · 보안 관제</span>
+          </div>
+          <div class="project-body">
+            <span class="project-status-tag">상시 가동</span>
+            <p>Oracle(운영 · 웹·봇·워커 등 PM2 프로세스 28개) + Contabo(개발/스테이징) + Proxmox VE 랩 구성, AEGIS 허니팟·ipset 자동 격리 보안 관제와 5TB rclone 일별 스냅샷 백업.</p>
+          </div>
+          <div class="project-link-action">
+            <span>케이스 스터디</span>
+            <span aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <!-- 04. Minecraft Server & Infra (구축 중 / 외부 링크 제외) -->
+        <div class="project-card reveal stagger-4">
+          <span class="project-idx">04</span>
+          <div class="project-main">
+            <h3>마인크래프트 서버 & 인프라 튜닝</h3>
+            <span class="project-category">마인크래프트 · 서버 엔지니어링</span>
+          </div>
+          <div class="project-body">
+            <span class="project-status-tag in-progress">구축 진행 중</span>
+            <p>대규모 동접 최적화(Velocity/Purpur), 커스텀 인게임 상점 플러그인 및 Aegis L4/L7 커널 방화벽 연동.</p>
+          </div>
+          <div class="project-link-action" style="color: var(--muted); opacity: 0.7;">
+            <span>구축 중</span>
+          </div>
+        </div>
+
+        <!-- 05. EXAM-AI Workspace (리뉴얼) -->
+        <a class="project-card reveal stagger-5" href="https://exam-ai.js-server.click" target="_blank" rel="noopener noreferrer">
+          <span class="project-idx">05</span>
+          <div class="project-main">
+            <h3>EXAM-AI Workspace</h3>
+            <span class="project-category">에듀테크 · AI 시험지 플랫폼</span>
+          </div>
+          <div class="project-body">
+            <span class="project-status-tag">운영 중 · 리뉴얼</span>
+            <p>수능/내신 유형별 문항 자동 생성과 PDF 정리를 제공하는 AI 에듀테크 플랫폼. BRIXEL OAuth2 통합 로그인 연동, 디자인 시스템 v2, tsc·lint·294개 테스트 검증 체계로 리뉴얼했습니다.</p>
+          </div>
+          <div class="project-link-action">
+            <span>서비스 보기</span>
+            <span aria-hidden="true">↗</span>
+          </div>
+        </a>
+
+        <!-- 06. MIDI & 디지털 음향 도구 (외부 이동 없음 / 작업 중) -->
+        <div class="project-card reveal stagger-5">
+          <span class="project-idx">06</span>
+          <div class="project-main">
+            <h3>MIDI & 디지털 음향 도구</h3>
+            <span class="project-category">음악 제작 · MIDI</span>
+          </div>
+          <div class="project-body">
+            <span class="project-status-tag in-progress">제작 진행 중</span>
+            <p>에이블톤 DAW를 활용하여 MR 제작.</p>
+          </div>
+          <div class="project-link-action" style="color: var(--muted); opacity: 0.7;">
+            <span>작업 중</span>
+          </div>
+        </div>
+
+
+        <!-- 07. 동탄2 고입 현황 대시보드 (운영 종료 / 기록, 외부 링크 없음 · 회고 페이지만 연결) -->
+        <div class="project-card is-ended reveal stagger-5">
+          <span class="project-idx">07</span>
+          <div class="project-main">
+            <h3>동탄2 고입 현황 대시보드</h3>
+            <span class="project-category">고입 정보 · 대시보드</span>
+          </div>
+          <div class="project-body">
+            <span class="project-status-tag archived">2026.12 종료</span>
+            <p>화성·동탄2 후기고 원서접수 현황을 한 화면에 모아 보여 준 고입 정보 대시보드.</p>
+            <div class="project-meta">
+              <span>2026.12.05 – 12.08 (약 4일)</span>
+              <span>1인 개발</span>
+              <span>Python · Cloudflare Tunnel · GA4</span>
+            </div>
+          </div>
+          <a class="project-link-action" href="./projects/dongtan-dashboard.html">
+            <span>회고 읽기</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <details class="project-record">
+            <summary>기록 보기</summary>
+            <div class="record-grid">
               <div>
-                <div class="feature-title">디스코드 연동 인증</div>
-                <div class="feature-desc">디스코드 계정과 마인크래프트 계정을 연결해 화이트리스트를 자동 관리합니다.</div>
+                <div class="record-block">
+                  <h4>주소 (당시)</h4>
+                  <p><code>dong.m-save.tech</code> — 현재는 준비 중 안내 페이지만 운영</p>
+                </div>
+                <div class="record-block">
+                  <h4>만든 것</h4>
+                  <ul>
+                    <li>22개 고등학교 지원 현황 표 (정원/지원/반려 점수), 미달·충족·초과 위험도 표시</li>
+                    <li>접수·발표 일정 타임라인, 학교별 상세 페이지</li>
+                    <li>브라우저에서 도는 가내신 계산기 (경기도교육청 2027 내신성적 반영지침 식 이식, 지침 예시값과 일치 검증)</li>
+                    <li>승인제 익명 제보·설문·피드백, 자체 방문 집계 API + GA4</li>
+                  </ul>
+                </div>
+                <div class="record-block">
+                  <h4>스택</h4>
+                  <p>Python <code>http.server</code> 커스텀 서버 · Cloudflare Tunnel · 별도 VPS · GA4 · 자체 이벤트 API</p>
+                </div>
+                <div class="record-block">
+                  <h4>끝난 이유</h4>
+                  <p>자료 제공처(카페 운영진)의 요청으로 외부 자료·캡처를 전부 내리고 사이트를 종료. 이후 공식 자료(교육청 공고·학교 입학전형요항)와 직접 확인·방문자 제보만으로 자체 DB를 다시 쌓는 방향으로 전환.</p>
+                </div>
+                <div class="record-block">
+                  <h4>배운 것</h4>
+                  <ul>
+                    <li>남의 커뮤니티 자료에 의존하면 데이터가 좋아도 사업이 3일 만에 멈춘다 → 1차 자료 확보가 본체</li>
+                    <li>수요는 확실했다: 마감 D-3에 하루 346 PV, "지금 미달이야?"를 확인하려는 사람이 그만큼 있었다</li>
+                  </ul>
+                </div>
+              </div>
+              <div>
+                <div class="record-block">
+                  <h4>규모 (직접 측정)</h4>
+                  <div class="record-stats">
+                    <div><strong>346</strong><span>하루 최고 PV</span></div>
+                    <div><strong>757</strong><span>누적 방문</span></div>
+                    <div><strong>18</strong><span>설문 응답</span></div>
+                  </div>
+                </div>
+                <div class="record-block">
+                  <h4>화면 구성 (모형)</h4>
+                  <div class="record-mock" aria-label="학교별 지원 현황 표의 구성을 보여 주는 모형, 실제 데이터 아님">
+                    <div class="mock-head"><span>학교</span><span>정원</span><span>지원</span><b>상태</b></div>
+                    <div><i></i><i></i><i></i><b class="lvl-low">미달</b></div>
+                    <div><i></i><i></i><i></i><b class="lvl-mid">충족</b></div>
+                    <div><i></i><i></i><i></i><b class="lvl-high">초과</b></div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="plugin-feature">
-              <span class="feature-icon">🛡️</span>
-              <div>
-                <div class="feature-title">프록시 레벨 차단</div>
-                <div class="feature-desc">Velocity 프록시 단에서 미인증 유저를 걸러내 서버 내부까지 도달하지 않습니다.</div>
-              </div>
-            </div>
-            <div class="plugin-feature">
-              <span class="feature-icon">⚙️</span>
-              <div>
-                <div class="feature-title">자동화된 운영</div>
-                <div class="feature-desc">관리자 개입 없이 디스코드 인증만으로 접속 권한이 자동 부여/회수됩니다.</div>
-              </div>
-            </div>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <hr class="section-divider">
+
+    <!-- SERVICES SECTION (외주·서비스) -->
+    <section class="section shell" id="services">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">SERVICES</div>
+        <h2 class="section-title">외주 · 서비스</h2>
+        <p class="section-desc">BRIXEL과 JS-SERVER를 직접 만들고 운영하며 쌓은 경험으로, 같은 범위의 작업을 맡아 진행합니다.</p>
+      </div>
+
+      <div class="service-grid">
+        <div class="pillar-card reveal stagger-1">
+          <div>
+            <div class="pillar-tag">Minecraft</div>
+            <div class="pillar-title">마인크래프트 서버 세팅</div>
+            <p class="pillar-desc">서버 구축과 플러그인 구성, 성능 최적화, Velocity 프록시 네트워크와 접속 보안 설정까지 운영 가능한 상태로 세팅합니다.</p>
           </div>
+          <div class="pillar-meta"><span>Purpur · Velocity · Pterodactyl</span></div>
+        </div>
+        <div class="pillar-card reveal stagger-2">
+          <div>
+            <div class="pillar-tag">Discord Bot</div>
+            <div class="pillar-title">디스코드 커스텀 봇 개발 · 호스팅</div>
+            <p class="pillar-desc">필요한 기능을 담은 커스텀 봇을 개발하고, 24/7 호스팅과 장애 알림·자동 재시작까지 이어서 운영합니다.</p>
+          </div>
+          <div class="pillar-meta"><span>Discord.js · OAuth2 · PM2</span></div>
+        </div>
+        <div class="pillar-card reveal stagger-3">
+          <div>
+            <div class="pillar-tag">Full-Stack Web</div>
+            <div class="pillar-title">Next.js 풀스택 · PG 결제 · OAuth2</div>
+            <p class="pillar-desc">Next.js 기반 웹 서비스 개발, 국내 PG 결제 연동, OAuth 2.0 로그인, 관리자 대시보드까지 실제 서비스 수준으로 구축합니다.</p>
+          </div>
+          <div class="pillar-meta"><span>Next.js · TypeScript · PortOne V2</span></div>
+        </div>
+        <div class="pillar-card reveal stagger-4">
+          <div>
+            <div class="pillar-tag">Infrastructure</div>
+            <div class="pillar-title">서버 · 인프라 구축</div>
+            <p class="pillar-desc">리눅스 서버 구성, Cloudflare Tunnel 배포, 방화벽·DDoS 방어, 프로세스 관리와 자동 백업 체계를 구축합니다.</p>
+          </div>
+          <div class="pillar-meta"><span>Ubuntu · Cloudflare · rclone</span></div>
         </div>
       </div>
 
-    </div>
-  </section>
+      <p class="service-note reveal">작업 범위와 일정은 <a href="#contact">연락하기</a>에서 문의해 주세요.</p>
+    </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="section alt">
-    <div class="section-inner contact-inner">
-      <div class="section-label">CONTACT</div>
-      <h2>연락 & 지원</h2>
-      <p>서버 문의, 오류 신고, 화이트리스트 신청은 아래에서.</p>
-      <div class="contact-actions">
-        <a class="btn primary" href="https://admin.js-server.click/support" target="_blank" rel="noopener">지원 센터</a>
-        <a class="btn ghost" href="https://auth.js-server.click/auth/discord" target="_blank" rel="noopener">디스코드 로그인</a>
-        <a class="btn ghost" href="https://admin.js-server.click" target="_blank" rel="noopener">대시보드</a>
+    <!-- SECTION DIVIDER -->
+    <hr class="section-divider">
+
+    <!-- CONTACT SECTION -->
+    <section class="section shell" id="contact">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">GET IN TOUCH</div>
+        <h2 class="section-title">연락하기</h2>
+        <p class="section-desc">프로젝트 의뢰, 인프라 구축, 음악 및 개발 협업 문의는 언제든 환영합니다.</p>
       </div>
-    </div>
-  </section>
 
-  <footer class="footer">
-    <span>© 2025 JS-SERVER</span>
-  </footer>
+      <div class="contact-grid">
+        
+        <!-- Email -->
+        <div class="contact-card reveal stagger-1" onclick="copyValue('admin@js-server.click', '이메일 주소')">
+          <div class="contact-meta">
+            <span class="label">EMAIL</span>
+            <strong class="value">admin@js-server.click</strong>
+          </div>
+          <span class="contact-icon">📋</span>
+        </div>
 
+        <!-- Discord -->
+        <div class="contact-card reveal stagger-2" onclick="copyValue('jsk0604_79075', 'Discord ID')">
+          <div class="contact-meta">
+            <span class="label">DISCORD</span>
+            <strong class="value">jsk0604_79075</strong>
+          </div>
+          <span class="contact-icon">💬</span>
+        </div>
+
+        <!-- BRIXEL Platform -->
+        <a href="https://new.js-server.click" target="_blank" rel="noopener noreferrer" class="contact-card reveal stagger-3">
+          <div class="contact-meta">
+            <span class="label">PLATFORM</span>
+            <strong class="value">new.js-server.click</strong>
+          </div>
+          <span class="contact-icon">↗</span>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/kwonjs0604" target="_blank" rel="noopener noreferrer" class="contact-card reveal stagger-4">
+          <div class="contact-meta">
+            <span class="label">GITHUB</span>
+            <strong class="value">@kwonjs0604</strong>
+          </div>
+          <span class="contact-icon">↗</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer shell">
+      <div>
+        <span>© 2026 권준석 (x.3ed) · BRIXEL.</span>
+        <span style="margin-left: 8px; opacity: 0.6;">All rights reserved.</span>
+      </div>
+      <div>
+        <a href="#top">맨 위로 가기 ↑</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Clean Toast -->
+  <div class="toast" id="toast">
+    <span id="toast-text">클립보드에 복사되었습니다.</span>
+  </div>
+
+  <!-- ==========================================================================
+       SCRIPTS: SMOOTH SLOW COUNTER, CALM OBSERVER, RELAXED CANVAS
+       ========================================================================== -->
+  <script>
+    // 1. Scroll Progress Bar
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = total > 0 ? (window.scrollY / total) : 0;
+      progressBar.style.transform = `scaleX(${progress})`;
+    });
+
+    // 2. Theme Toggle (Persistent Dark & Light)
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    const themeIcon = document.getElementById('theme-icon');
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'light') {
+        themeIcon.textContent = '🌙';
+        themeBtn.setAttribute('title', '다크 모드로 전환');
+      } else {
+        themeIcon.textContent = '☀️';
+        themeBtn.setAttribute('title', '라이트 모드로 전환');
+      }
+      localStorage.setItem('brixel-portfolio-theme', theme);
+    }
+
+    const initialTheme = localStorage.getItem('brixel-portfolio-theme') || 'dark';
+    applyTheme(initialTheme);
+
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // 3. Calm & Slow Counter Animation (약 2.2초 동안 부드럽게 올라가는 감속 곡선)
+    function runSlowCounter(element, target, suffix = '', decimals = 0, duration = 2200) {
+      const startTime = performance.now();
+      const startValue = 0;
+
+      function step(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        
+        // Very smooth easeOutCubic curve (편안한 감속)
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const current = startValue + (target - startValue) * ease;
+        
+        element.textContent = current.toFixed(decimals) + suffix;
+
+        if (progress < 1) {
+          element._animId = requestAnimationFrame(step);
+        } else {
+          element.textContent = target.toFixed(decimals) + suffix;
+          element._animId = null;
+        }
+      }
+
+      if (element._animId) {
+        cancelAnimationFrame(element._animId);
+      }
+      element._animId = requestAnimationFrame(step);
+    }
+
+    // 4. Repeating Intersection Observer (스크롤 올림/내림 반복 지원)
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const target = entry.target;
+        if (entry.isIntersecting) {
+          target.classList.add('is-visible');
+
+          // Trigger slow number counters
+          const counters = target.querySelectorAll('.slow-counter');
+          counters.forEach(counter => {
+            const targetVal = parseFloat(counter.getAttribute('data-target')) || 0;
+            const suffix = counter.getAttribute('data-suffix') || '';
+            const decimals = parseInt(counter.getAttribute('data-decimals') || '0', 10);
+            runSlowCounter(counter, targetVal, suffix, decimals, 2000);
+          });
+        } else {
+          // When scrolled out of viewport: remove is-visible so it animates on re-entry
+          target.classList.remove('is-visible');
+
+          // Reset counters to 0 while invisible
+          const counters = target.querySelectorAll('.slow-counter');
+          counters.forEach(counter => {
+            if (counter._animId) {
+              cancelAnimationFrame(counter._animId);
+              counter._animId = null;
+            }
+            const decimals = parseInt(counter.getAttribute('data-decimals') || '0', 10);
+            const suffix = counter.getAttribute('data-suffix') || '';
+            counter.textContent = (0).toFixed(decimals) + suffix;
+          });
+        }
+      });
+    }, {
+      root: null,
+      rootMargin: '0px 0px -40px 0px',
+      threshold: 0.1
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // 5. Clipboard Copy with Toast
+    function copyValue(text, label) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`${label} (${text}) 복사 완료`);
+      }).catch(() => {
+        prompt('복사할 텍스트입니다:', text);
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const textElem = document.getElementById('toast-text');
+      textElem.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // 6. Calm Ambient Wave & Responsive Constellation Canvas (별 밀도 증가 & 반응형 밀도)
+    const canvas = document.getElementById('ambient-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+
+    // Mouse tracking with gentle smoothing for responsive star connections
+    const mouse = { x: -1000, y: -1000, targetX: -1000, targetY: -1000 };
+    window.addEventListener('mousemove', (e) => {
+      mouse.targetX = e.clientX;
+      mouse.targetY = e.clientY;
+    });
+    window.addEventListener('mouseleave', () => {
+      mouse.targetX = -1000;
+      mouse.targetY = -1000;
+    });
+
+    let nodes = [];
+
+    // Calculate responsive star count based on screen area (화면 크기에 맞춘 별 개수 계산)
+    function calculateNodeCount() {
+      const area = window.innerWidth * window.innerHeight;
+      const count = Math.floor(area / 15000);
+      return Math.max(45, Math.min(count, 95)); // 모바일 45개부터 데스크톱 95개까지 밀도 확장
+    }
+
+    function initNodes() {
+      const targetCount = calculateNodeCount();
+      while (nodes.length < targetCount) {
+        nodes.push({
+          x: Math.random() * (width || window.innerWidth),
+          y: Math.random() * (height || window.innerHeight),
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          radius: Math.random() * 1.8 + 1.2,
+          baseAlpha: Math.random() * 0.35 + 0.55,
+          twinkleSpeed: Math.random() * 0.02 + 0.008,
+          twinklePhase: Math.random() * Math.PI * 2
+        });
+      }
+      if (nodes.length > targetCount) {
+        nodes.length = targetCount;
+      }
+    }
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      
+      // Keep existing stars inside new viewport boundaries
+      nodes.forEach(n => {
+        if (n.x > width) n.x = Math.random() * width;
+        if (n.y > height) n.y = Math.random() * height;
+      });
+      initNodes();
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    let time = 0;
+
+    function renderCanvas() {
+      ctx.clearRect(0, 0, width, height);
+      time += 0.008; // Very slow, calm wave motion
+
+      // Smooth mouse coordinates interpolation
+      mouse.x += (mouse.targetX - mouse.x) * 0.08;
+      mouse.y += (mouse.targetY - mouse.y) * 0.08;
+
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+      // A. Gentle Background Sine Wave (기존 배경 웨이브 유지)
+      const waveColor = isDark ? 'rgba(59, 130, 246, 0.045)' : 'rgba(37, 99, 235, 0.035)';
+      ctx.beginPath();
+      const baseOffset = height * 0.5;
+      for (let x = 0; x <= width; x += 16) {
+        const waveY = baseOffset + Math.sin(x * 0.002 + time) * 36 + Math.cos(x * 0.001 + time * 0.7) * 18;
+        if (x === 0) ctx.moveTo(x, waveY);
+        else ctx.lineTo(x, waveY);
+      }
+      ctx.strokeStyle = waveColor;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // B. Rich Star Constellation & Vivid Lines (선명한 별자리 연결 & 마우스 회피 물리)
+      const maxConnectDist = Math.max(105, Math.min(150, width * 0.13));
+      const repelRadius = 150;
+
+      for (let i = 0; i < nodes.length; i++) {
+        const node = nodes[i];
+
+        // Smooth Mouse Repulsion Physics (마우스를 부드럽게 피해서 흩어지는 물리 반응)
+        if (mouse.x > 0 && mouse.y > 0) {
+          const dx = mouse.x - node.x;
+          const dy = mouse.y - node.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < repelRadius && dist > 0) {
+            const force = Math.pow((1 - dist / repelRadius), 1.35) * 3.8;
+            node.x -= (dx / dist) * force;
+            node.y -= (dy / dist) * force;
+          }
+        }
+
+        node.x += node.vx;
+        node.y += node.vy;
+
+        // Bounce from edges
+        if (node.x < 0) { node.x = 0; node.vx *= -1; }
+        else if (node.x > width) { node.x = width; node.vx *= -1; }
+        if (node.y < 0) { node.y = 0; node.vy *= -1; }
+        else if (node.y > height) { node.y = height; node.vy *= -1; }
+
+        // Natural twinkle with higher visibility
+        node.twinklePhase += node.twinkleSpeed;
+        const twinkle = Math.sin(node.twinklePhase) * 0.15;
+        const alpha = Math.max(0.35, Math.min(1.0, node.baseAlpha + twinkle));
+
+        // Draw individual star (선명하고 또렷한 별)
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+        ctx.fillStyle = isDark 
+          ? (i % 3 === 0 ? `rgba(56, 189, 248, ${alpha})` : (i % 3 === 1 ? `rgba(147, 197, 253, ${alpha})` : `rgba(255, 255, 255, ${alpha})`))
+          : (i % 3 === 0 ? `rgba(2, 132, 199, ${alpha})` : `rgba(37, 99, 235, ${alpha})`);
+        ctx.fill();
+
+        // Connect nearby stars with vivid glowing constellation lines (더 또렷해진 연결선)
+        for (let j = i + 1; j < nodes.length; j++) {
+          const other = nodes[j];
+          const dist = Math.hypot(node.x - other.x, node.y - other.y);
+          if (dist < maxConnectDist) {
+            const lineAlpha = (1 - dist / maxConnectDist) * (isDark ? 0.35 : 0.22);
+            ctx.beginPath();
+            ctx.moveTo(node.x, node.y);
+            ctx.lineTo(other.x, other.y);
+            ctx.strokeStyle = isDark ? `rgba(96, 165, 250, ${lineAlpha})` : `rgba(37, 99, 235, ${lineAlpha})`;
+            ctx.lineWidth = 1.15;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(renderCanvas);
+    }
+
+    renderCanvas();
+  </script>
 </body>
 </html>

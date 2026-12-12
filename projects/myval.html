@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MYVAL Spec Case Study | JSK Portfolio</title>
+  <meta name="description" content="VALORANT Companion Platform MYVAL 엔지니어링 사례. 클라이언트 상태 감지, Tauri/Rust, 오프라인 큐 및 Overlay 대응.">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .cs-hero {
+      padding-top: 7rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border-dim);
+    }
+    .cs-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    .cs-body h3 {
+      font-size: 1.4rem;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-dim);
+      padding-bottom: 0.4rem;
+    }
+    .cs-body p, .cs-body ul {
+      color: var(--accent-gray);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .cs-body ul { padding-left: 1.25rem; }
+    .cs-sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      height: fit-content;
+      position: sticky;
+      top: 5rem;
+    }
+    @media (max-width: 868px) {
+      .cs-grid { grid-template-columns: 1fr; }
+      .cs-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body class="bg-grid">
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-brand">
+        <span>JSK</span>
+        <span class="brand-badge">JS-SERVER</span>
+      </a>
+      <a href="../index.html#projects" class="btn btn-secondary" style="font-size:0.8rem; padding:0.4rem 0.8rem;">
+        ← 메인으로 돌아가기
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <span class="tag-badge flagship" style="margin-bottom:0.75rem; display:inline-block;">FLAGSHIP · CLOSED BETA</span>
+        <h1 style="font-size:clamp(2.2rem, 4vw, 3.2rem);">MYVAL</h1>
+        <p class="mono" style="color:var(--accent-cyan-light); font-size:1.05rem;">VALORANT Companion Platform</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="cs-grid">
+        <article class="cs-body">
+          <h3>1. Overview</h3>
+          <p>
+            MYVAL은 VALORANT Client 상태를 실시간 감지해 경기 흐름을 기록하고,
+            저장된 데이터를 Desktop Companion, Web Dashboard, Discord Bot에서 유기적으로 확인할 수 있도록 설계한 통합 서비스입니다.
+          </p>
+
+          <h3>2. Problem & Motivation</h3>
+          <p>
+            단순 전적 조회 웹사이트는 게임 플레이 도중 외부 브라우저를 수동으로 조작해야 하는 번거로움이 있었고,
+            로컬 PC에서의 순간 이벤트를 실시간 포착하지 못하거나 네트워크 단절 시 데이터 손실 및 중복 기록 문제가 발생했습니다.
+          </p>
+
+          <h3>3. Implementation Details</h3>
+          <ul>
+            <li><strong>Desktop Companion:</strong> Tauri(Rust) 기반 경량 로컬 이벤트 감지 엔진 및 Overlay UI.</li>
+            <li><strong>Web Dashboard:</strong> 경기 전적, 통계 및 연동 기기 관리 (Next.js).</li>
+            <li><strong>Discord Bot:</strong> 매칭 알림, 경기 결과 요약 및 슬래시 명령어 조회.</li>
+            <li><strong>베타 센터:</strong> 테스터 신청, 미션 및 버그 제보 관리 창구.</li>
+          </ul>
+
+          <h3>4. Technical Challenges & Trade-offs</h3>
+          <p>
+            <strong>네트워크 단절 및 오프라인 큐:</strong> Rust 기반 로컬 SQLite 큐 및 Retry 파이프라인을 구축해 오프라인 상태에서도 데이터를 안전하게 보존.
+          </p>
+          <p>
+            <strong>API 멱등성 (Idempotency):</strong> Unique Match Hash를 게이트웨이에서 검증하여 동일 전적의 중복 기록 방지.
+          </p>
+
+          <h3>5. Current Status</h3>
+          <p>
+            현재 Closed Beta QA 진행 중이며, 실제 게임 환경 테스트 및 Windows 배포 자동 업데이트 롤백 파이프라인을 검증하고 있습니다.
+          </p>
+        </article>
+
+        <aside class="cs-sidebar">
+          <h4 style="font-size:0.95rem; margin-bottom:1rem;">Spec Summary</h4>
+          <div style="display:flex; flex-direction:column; gap:1rem; font-size:0.85rem;">
+            <div>
+              <span class="mono" style="color:var(--accent-dim); font-size:0.75rem;">Developer</span>
+              <div style="color:var(--accent-white); font-weight:600; margin-top:0.2rem;">JSK (@kwonjs0604)</div>
+            </div>
+            <div>
+              <span class="mono" style="color:var(--accent-dim); font-size:0.75rem;">Role</span>
+              <div style="color:var(--accent-white); font-weight:600; margin-top:0.2rem;">Full-Stack & Companion Architect</div>
+            </div>
+            <div>
+              <span class="mono" style="color:var(--accent-dim); font-size:0.75rem;">Stack</span>
+              <div class="tech-stack-row" style="margin-top:0.4rem;">
+                <span class="tech-chip">Next.js</span>
+                <span class="tech-chip">TypeScript</span>
+                <span class="tech-chip">Tauri</span>
+                <span class="tech-chip">Rust</span>
+                <span class="tech-chip">Node.js</span>
+                <span class="tech-chip">Discord.js</span>
+                <span class="tech-chip">SQL</span>
+              </div>
+            </div>
+            <div>
+              <span class="mono" style="color:var(--accent-dim); font-size:0.75rem;">Link</span>
+              <a href="https://myval.app" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan-light); display:block; margin-top:0.3rem;">
+                myval.app ↗
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" style="margin-top:4rem;">
+    <div class="container">
+      <p>© 2026 JSK / JS-SERVER Portfolio.</p>
+    </div>
+  </footer>
+</body>
+</html>
